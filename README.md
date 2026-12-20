@@ -2,7 +2,7 @@
 **Equipo:** PC (ID: 2)  
 **Integrantes:** Adrián Perez Paredes y Paula Remartínez García
 
-El objetivo de esta práctica es el desarrollo de un robot siguelíneas capaz de recorrer un circuito cerrado, detectar obstáculos en su trayectoria, recuperación en caso de pérdida de línea y reportar toda su telemetría en tiempo real a un servidor remoto mediante el protocolo MQTT.
+El objetivo de esta práctica es el desarrollo de un robot sigue líneas capaz de recorrer un circuito cerrado, detectar obstáculos en su trayectoria, recuperación en caso de pérdida de línea y mandar en tiempo real a un servidor remoto mediante el protocolo MQTT.
 
 Para que el WiFi no interfiera en la velocidad de respuesta del robot, se utilizan dos microcontroladores:
 
