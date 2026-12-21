@@ -45,7 +45,7 @@ La comunicación entre ambos microcontroladores se basa en mensajes de texto pla
 | Arduino -> ESP32 | LINE_FOUND | LINE_FOUND | Solo se publica si line == false, linea encontrada. |
 | Arduino -> ESP32 | END | END_LAP | Detiene el cronómetro y manda el tiempo total de la vuelta. |
 
-# PID Practica4
+## Controlador PID
 
 Para controlar el funcionamiento del robot utilizamos un Arduino UNO, encargado de leer los sensores, ejecutar el algoritmo de control PID, gestionar los motores y detectar obstáculos mediante ultrasonidos. Para organizar las diferentes tareas y evitar que unas interfieran en el funcionamiento de otras, utilizamos FreeRTOS.
 
