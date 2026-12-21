@@ -32,6 +32,18 @@ El bucle principal funciona de forma asíncrona y no bloqueante, en cada iteraci
 2. **Decodificación no bloqueante del puerto serie:** Lee un único carácter por iteración (Serial2.read()) y lo guarda en sendBuff. Al detectar el salto de línea ('\n'), limpia espacios (trim()) y traduce el comando recibido a su mensaje JSON.
 3. **PING:** Mediante comparación de tiempos (millis() - ping >= 4000), publica cada 4 segundos los milisegundos transcurridos desde start, permitiendo al servidor saber que el robot sigue activo.
 
+### Protocolo de Comunicación Serie (UART - MQTT)
+La comunicación entre ambos microcontroladores se basa en mensajes de texto plano terminados en salto de línea. Para la detección de obstáculos usamos una transacción en dos pasos mediante el flag distances al recibir "OBSTACLE", el ESP32 sabe que la siguiente línea que llegue será el valor numérico de distancia en centímetros.
+
+| Dirección | Mensaje Serie | Acción MQTT Asociada | Descripción |
+| :--- | :--- | :--- | :--- |
+| ESP32 -> Arduino  | STARTLAP | START_LAP | Orden de arranque enviada tras validar conexión WiFi y MQTT. |
+| Arduino -> ESP32 | OBSTACLE + <dist> | OBSTACLE_DETECTED |  obstaculo detectado + valor numérico en cm en la siguiente línea. |
+| Arduino -> ESP32 | LOST | LINE_LOST | Pérdida de línea. |
+| Arduino -> ESP32 | INIT_SEARCH | INIT_LINE_SEARCH | Indica el inicio de recuperación de trayectoria. |
+| Arduino -> ESP32 | STOP_LINE_SEARCH | STOP_LINE_SEARCH | Indica el final de búsqueda. |
+| Arduino -> ESP32 | LINE_FOUND | LINE_FOUND | Solo se publica si line == false, linea encontrada. |
+| Arduino -> ESP32 | END | END_LAP | Detiene el cronómetro y manda el tiempo total de la vuelta. |
 
 ## Controlador PID
 
